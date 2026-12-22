@@ -1,0 +1,3 @@
+Jenkins Jobs
+A job is a collection of steps that you can use to build your source code, test your code, run a shell script, run an Ansible role in a remote host or execute a terraform play, etc. We normally call it a Jenkins pipeline.
+

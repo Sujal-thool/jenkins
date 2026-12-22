@@ -1,0 +1,73 @@
+Jenkins is an open-source automation server used in DevOps to automate building, testing and deploying applications through CI/CD pipelines.
+
+Instead of manually pulling code from GitHub, running tests, building Docker images and deploying applications to AWS, you can configure Jenkins to perform these tasks automatically.
+
+Jenkins Architecture and Core Concepts
+Jenkins follows a master-slave architecture, where the Jenkins server (master) manages build jobs and delegates their execution to agent nodes (slaves). This setup ensures efficient resource utilization and parallel execution.
+
+1. Jenkins Server (Controller)
+The left section represents the Jenkins Server, which is the central component responsible for managing the Jenkins environment.
+    Jobs: Creates, schedules, and manages build, test, and deployment jobs.
+    Users: Manages user accounts and access permissions.
+    Plugins: Extends Jenkins functionality by integrating with external tools.
+    Nodes/Clouds: Configures static agents and cloud platforms for job execution.
+    Credentials: Securely stores passwords, SSH keys, and API tokens.
+    Global Configs: Stores system-wide Jenkins configuration settings.
+    Jenkins Data: Maintains jobs, build history, logs, plugins, and configuration files.
+
+2. Jenkins Static Agents
+The top-right section represents Static Agents.
+
+    These are permanent Linux or Windows machines connected to the Jenkins Server.
+    They continuously wait for jobs from the controller.
+    Once a job is assigned, they execute build, test, and deployment tasks.
+    They communicate with the controller using SSH, WinRM, or JNLP.
+    Since they remain active all the time, they are suitable for frequently executed jobs.
+    Runs Continuously: Static agents stay online even after completing a job.
+
+3. Jenkins Dynamic Agents (Cloud)
+Dynamic agents are temporary resources created only when required.
+
+    Automatically provisioned when a build starts.
+    Execute the assigned job in an isolated environment.
+    Removed automatically after the job completes to optimize resource usage.
+    Common platforms include:
+
+Docker Containers
+Kubernetes Pods
+AWS EC2 Instances
+Amazon EKS
+
+
+4. Communication Methods
+The Jenkins Controller communicates with agents using different protocols.
+
+    SSH & WinRM: Connect Linux and Windows static agents.
+    JNLP: Enables agents to establish a connection with the Jenkins Controller.
+    APIs: Provision and manage cloud-based dynamic agents.
+
+
+Jenkins Workflow
+Jenkins automates the software delivery process through a sequence of pipeline stages.
+
+
+
+    Development: Developers write or modify the application code in the local development environment.
+    Commit: The source code is committed to a version control system such as Git, triggering the Jenkins pipeline.
+    Build: Jenkins retrieves the latest code, compiles the application, and generates build artifacts.
+    Test: Automated tests validate the application's functionality, quality, and stability.
+    Stage: The validated build is deployed to a staging or QA environment for further verification.
+    Deploy (Dev/QA): Jenkins deploys the application to the target development or QA environment.
+    Production: After successful validation, the application is deployed to the production environment.
+    Continuous Integration/Delivery: Jenkins automates the entire workflow from code commit to deployment, ensuring faster and more reliable software delivery.
+
+
+Key Features of Jenkins
+    Automates Continuous Integration and Continuous Delivery pipelines.
+    Supports Pipeline as Code using Jenkinsfile.
+    Integrates with Git, Docker, Kubernetes, Maven, Selenium, AWS, and many other tools.
+    Supports distributed builds across multiple agents.
+    Runs on Windows, Linux, and macOS.
+    Supports Java, Python, Node.js, .NET, and many other technologies.
+    Offers thousands of plugins to extend functionality.
+    Provides build history, logs, notifications, and reporting

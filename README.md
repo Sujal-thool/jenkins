@@ -1,2 +1,2 @@
 # jenkins
-all about jenkins for CI/CD in DevOps
+All About Jenkins tool used in CI/CD pipeline creation
